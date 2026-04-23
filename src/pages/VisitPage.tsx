@@ -172,7 +172,7 @@ const darkLabelClassName =
   "font-condensed text-[11px] font-bold uppercase tracking-[0.14em] text-white/55 sm:text-[12px]";
 
 const darkInputClassName =
-  "mt-2 h-12 rounded-md border border-white/10 bg-white/5 text-white placeholder:text-white/32 focus-visible:ring-[#d49a1e] sm:h-[50px]";
+  "mt-2 h-12 w-full min-w-0 rounded-md border border-white/10 bg-white/5 text-white placeholder:text-white/32 focus-visible:ring-[#d49a1e] sm:h-[50px]";
 
 function RevealSection({
   children,
@@ -229,7 +229,7 @@ export default function VisitPage() {
   return (
     <div className="bg-white text-[#18322d]">
       <section className="bg-[#071d19]">
-        <div className="relative min-h-[560px] overflow-hidden md:min-h-[640px] lg:min-h-[760px]">
+        <div className="relative min-h-[520px] overflow-hidden sm:min-h-[600px] md:min-h-[640px] lg:min-h-[760px]">
           <img
             src="/plan-visit.jpg"
             alt="Members of the church warmly welcoming a first-time visitor"
@@ -249,27 +249,27 @@ export default function VisitPage() {
                 "radial-gradient(circle at 0% 12%, rgba(31, 124, 106, 0.3) 0%, rgba(18, 72, 62, 0.16) 24%, rgba(7, 29, 25, 0) 56%)",
             }}
           />
-          <div className="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-5 py-14 sm:px-8 sm:py-16 md:min-h-[640px] lg:min-h-[760px] lg:px-10">
+          <div className="relative mx-auto flex min-h-[520px] max-w-7xl items-center px-5 py-12 sm:min-h-[600px] sm:px-8 sm:py-16 md:min-h-[640px] lg:min-h-[760px] lg:px-10">
             <div className="max-w-[620px]">
-              <p className="font-condensed text-[12px] font-medium uppercase tracking-[2%] leading-[24px] text-[#26b9a3]">
+              <p className="font-condensed text-[12px] font-medium uppercase leading-[24px] tracking-[0] text-[#26b9a3]">
                 first time here
               </p>
-              <h1 className="mt-4 font-display text-[96px] font-bold leading-[104px] tracking-[0] max-sm:leading-[42px] text-white sm:text-[4.3rem] lg:text-[6.1rem]">
+              <h1 className="mt-4 font-display text-[3.55rem] font-bold leading-[1.02] tracking-[0] text-white sm:text-[4.3rem] sm:leading-[0.98] lg:text-[6.1rem]">
                 You&apos;re
                 <br />
                 Expected.
               </h1>
-              <p className="mt-6 max-w-[620px] text-[19px] leading-[30px] text-[#606A68] sm:text-[1.02rem] lg:text-[1.06rem]">
+              <p className="mt-5 max-w-[36rem] text-[1rem] leading-[1.75] text-[#606A68] sm:mt-6 sm:text-[1.02rem] lg:text-[1.06rem]">
                 No matter where you&apos;re coming from, you belong here.
                 We&apos;ve been looking forward to meeting you. Here&apos;s
                 everything you need to know about your first Sunday with us.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Button
                   type="button"
                   onClick={() => scrollToSection("visit-rsvp")}
-                  className="h-12 rounded-md bg-[#1ab196] px-6 text-sm font-medium text-white hover:bg-[#14957f]"
+                  className="h-12 w-full rounded-md bg-[#1ab196] px-6 text-sm font-medium text-white hover:bg-[#14957f] sm:w-auto"
                 >
                   RSVP Your Visit
                   <ArrowRight className="h-4 w-4" />
@@ -278,7 +278,7 @@ export default function VisitPage() {
                   type="button"
                   variant="outline"
                   onClick={() => scrollToSection("visit-expect")}
-                  className="h-12 rounded-md border-white/18 bg-transparent px-6 text-sm font-medium text-white hover:bg-white/10 hover:text-white"
+                  className="h-12 w-full rounded-md border-white/18 bg-transparent px-6 text-sm font-medium text-white hover:bg-white/10 hover:text-white sm:w-auto"
                 >
                   What To Expect
                 </Button>
@@ -288,18 +288,18 @@ export default function VisitPage() {
         </div>
 
         <div className="bg-[#0A7A64]">
-          <div className="mx-auto grid max-w-7xl h-[176px] items-center gap-4 px-5 py-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:px-10">
-            <blockquote className="font-display text-[1.7rem] font-bold leading-[1.18] tracking-[-0.04em] text-white sm:text-[2rem]">
+          <div className="mx-auto grid max-w-7xl items-start gap-5 px-5 py-6 sm:px-8 sm:py-7 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-10">
+            <blockquote className="font-display text-[1.45rem] font-bold leading-[1.18] tracking-[0] text-white sm:text-[2rem]">
               &quot;We don&apos;t care where you&apos;ve been. We only care
               where you&apos;re going.&quot;
             </blockquote>
 
-            <div className="flex items-center gap-3 rounded-md bg-[#0FA88A] h-[96px] w-[312px] px-4 py-4 text-white backdrop-blur-sm">
+            <div className="flex w-full max-w-[360px] items-center gap-3 rounded-md bg-[#0FA88A] px-4 py-4 text-white backdrop-blur-sm lg:justify-self-end">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/14">
-                <HeartHandshake className="h-[40px] w-[40px] text-[#FAE09A]" />
+                <HeartHandshake className="h-5 w-5 text-[#FAE09A]" />
               </div>
               <div>
-                <p className="text-sm font-semibold mb-3">
+                <p className="mb-3 text-sm font-semibold">
                   Greeters will meet you
                 </p>
                 <p className="text-xs text-white/72">
@@ -316,9 +316,9 @@ export default function VisitPage() {
         className="scroll-mt-28 bg-white px-5 py-16 sm:px-8 md:py-20 lg:px-10 lg:py-24"
       >
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-          <div className="max-w-[420px]">
+          <div className="max-w-none lg:max-w-[420px]">
             <p className={lightLabelClassName}>Your First Sunday</p>
-            <h2 className="mt-4 font-display text-[2.8rem] font-bold leading-[0.94] tracking-[-0.05em] text-[#19312c] sm:text-[3.6rem]">
+            <h2 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.02] tracking-[0] text-[#19312c] sm:text-[3.2rem] lg:text-[3.6rem]">
               What to Expect
             </h2>
             <p className="mt-5 text-[0.97rem] leading-[1.85] text-[#7d8a86] sm:text-[1rem]">
@@ -384,7 +384,7 @@ export default function VisitPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.95fr_0.95fr] lg:gap-14">
           <div>
             <p className={lightLabelClassName}>For Your Family</p>
-            <h2 className="mt-4 font-display text-[2.8rem] font-bold leading-[0.94] tracking-[-0.05em] text-[#19312c] sm:text-[3.55rem]">
+            <h2 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.02] tracking-[0] text-[#19312c] sm:text-[3.15rem] lg:text-[3.55rem]">
               Your Kids Will
               <br />
               Love It Here
@@ -423,7 +423,7 @@ export default function VisitPage() {
 
             <Button
               asChild
-              className="mt-7 h-11 rounded-md bg-[#16a58e] px-5 text-sm font-medium text-white hover:bg-[#138973]"
+              className="mt-7 h-11 w-full rounded-md bg-[#16a58e] px-5 text-sm font-medium text-white hover:bg-[#138973] sm:w-auto"
             >
               <a href={toHashHref("/about")}>
                 Learn Our Story
@@ -432,11 +432,11 @@ export default function VisitPage() {
             </Button>
           </div>
 
-          <div className="relative overflow-hidden shadow-[0_18px_50px_rgba(17,71,63,0.16)]">
+          <div className="relative aspect-[4/3] overflow-hidden shadow-[0_18px_50px_rgba(17,71,63,0.16)] sm:aspect-[16/10] lg:aspect-auto">
             <img
               src="/about-worship.jpg"
               alt="Children and families enjoying church community together"
-              className="h-full min-h-[340px] w-full object-cover object-center"
+              className="h-full min-h-[260px] w-full object-cover object-center sm:min-h-[320px] lg:min-h-[420px]"
             />
           </div>
         </div>
@@ -446,17 +446,17 @@ export default function VisitPage() {
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
             <p className={lightLabelClassName}>First Time?</p>
-            <h2 className="mt-4 font-display text-[2.9rem] font-bold leading-[0.94] tracking-[-0.05em] text-[#19312c] sm:text-[3.6rem]">
+            <h2 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.02] tracking-[0] text-[#19312c] sm:text-[3.2rem] lg:text-[3.6rem]">
               Plan Your Visit
             </h2>
           </div>
 
           <div className="mt-12 grid items-start gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:gap-16">
-            <div className="overflow-hidden shadow-[0_16px_45px_rgba(19,49,44,0.14)]">
+            <div className="aspect-[4/3] overflow-hidden shadow-[0_16px_45px_rgba(19,49,44,0.14)] sm:aspect-[16/10] lg:aspect-auto">
               <img
                 src="/plan-visit.jpg"
                 alt="Guests arriving at church for Sunday service"
-                className="h-full min-h-[320px] w-full object-cover object-[42%_center]"
+                className="h-full min-h-[250px] w-full object-cover object-[42%_center] sm:min-h-[320px] lg:min-h-[420px]"
               />
             </div>
 
@@ -495,9 +495,9 @@ export default function VisitPage() {
 
       <RevealSection className="bg-white px-5 py-16 sm:px-8 md:py-20 lg:px-10 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          <div className="max-w-[360px]">
+          <div className="max-w-none lg:max-w-[360px]">
             <p className={lightLabelClassName}>Common Questions</p>
-            <h2 className="mt-4 font-display text-[2.8rem] font-bold leading-[0.94] tracking-[-0.05em] text-[#19312c] sm:text-[3.6rem]">
+            <h2 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.02] tracking-[0] text-[#19312c] sm:text-[3.2rem] lg:text-[3.6rem]">
               Still Have
               <br />
               Questions?
@@ -509,7 +509,7 @@ export default function VisitPage() {
 
             <Button
               asChild
-              className="mt-7 h-11 rounded-md bg-[#16a58e] px-5 text-sm font-medium text-white hover:bg-[#138973]"
+              className="mt-7 h-11 w-full rounded-md bg-[#16a58e] px-5 text-sm font-medium text-white hover:bg-[#138973] sm:w-auto"
             >
               <a href={toHashHref("/about")}>
                 Learn Our Story
@@ -527,10 +527,10 @@ export default function VisitPage() {
                   <button
                     type="button"
                     onClick={() => toggleFaq(item.id)}
-                    className="flex w-full items-start justify-between gap-5 text-left"
+                    className="flex w-full items-start justify-between gap-4 text-left sm:gap-5"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-[1.04rem] font-medium leading-[1.6] text-[#213834] sm:text-[1.12rem]">
+                    <span className="min-w-0 text-[1.04rem] font-medium leading-[1.6] text-[#213834] sm:text-[1.12rem]">
                       {item.question}
                     </span>
                     <span
@@ -566,17 +566,17 @@ export default function VisitPage() {
         className="scroll-mt-28 relative overflow-hidden bg-[#071d19] px-5 py-16 sm:px-8 md:py-20 lg:px-10 lg:py-24"
       >
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 overflow-hidden">
-          <p className="translate-y-[28%] whitespace-nowrap text-center font-display text-[18vw] font-bold tracking-[-0.06em] text-white/[0.03] sm:text-[12vw]">
+          <p className="translate-y-[28%] whitespace-nowrap text-center font-display text-[4rem] font-bold tracking-[0] text-white/[0.03] sm:text-[7rem] lg:text-[10rem] xl:text-[12rem]">
             GIANT CATHEDRAL
           </p>
         </div>
 
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-          <div className="max-w-[360px]">
+          <div className="max-w-none lg:max-w-[360px]">
             <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.16em] text-[#d49a1e]">
               Let Us Know
             </p>
-            <h2 className="mt-4 font-display text-[2.8rem] font-bold leading-[0.92] tracking-[-0.05em] text-white sm:text-[3.6rem]">
+            <h2 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.02] tracking-[0] text-white sm:text-[3.2rem] lg:text-[3.6rem]">
               RSVP Your
               <br />
               First Visit
@@ -589,7 +589,7 @@ export default function VisitPage() {
           </div>
 
           <form
-            className="grid gap-5"
+            className="grid min-w-0 gap-5"
             onSubmit={(event) => {
               event.preventDefault();
             }}
@@ -653,7 +653,7 @@ export default function VisitPage() {
                 >
                   <SelectTrigger
                     className={cn(
-                      "mt-2 rounded-md border border-white/10 bg-white/5 text-white focus:ring-[#d49a1e]",
+                      "mt-2 w-full min-w-0 rounded-md border border-white/10 bg-white/5 text-white focus:ring-[#d49a1e]",
                       darkInputClassName,
                     )}
                   >
@@ -677,7 +677,7 @@ export default function VisitPage() {
                 >
                   <SelectTrigger
                     className={cn(
-                      "mt-2 rounded-md border border-white/10 bg-white/5 text-white focus:ring-[#d49a1e]",
+                      "mt-2 w-full min-w-0 rounded-md border border-white/10 bg-white/5 text-white focus:ring-[#d49a1e]",
                       darkInputClassName,
                     )}
                   >
@@ -732,7 +732,7 @@ export default function VisitPage() {
 
             <Button
               type="submit"
-              className="h-12 rounded-md bg-[#d49a1e] text-sm font-medium text-white hover:bg-[#ba8717] sm:h-14"
+              className="h-12 w-full rounded-md bg-[#d49a1e] text-sm font-medium text-white hover:bg-[#ba8717] sm:h-14"
             >
               Submit RSVP
               <ArrowRight className="h-4 w-4" />
