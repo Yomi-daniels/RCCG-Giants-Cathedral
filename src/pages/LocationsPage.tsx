@@ -230,7 +230,7 @@ export default function LocationsPage() {
               {locationToolbarTabs.map((tab, index) => (
                 <a
                   key={tab}
-                  href={toHashHref("/events")}
+                  href={toHashHref("/services")}
                   className={cn(
                     "relative px-4 py-4 font-condensed text-[12px] font-bold uppercase tracking-[0.12em] transition-colors sm:px-5 sm:text-[13px]",
                     index === 0
@@ -482,7 +482,7 @@ export default function LocationsPage() {
                 variant="outline"
                 className="h-14 rounded-xl border-[#8ad5c4] bg-transparent px-8 text-base font-medium text-[#2a8b79] hover:bg-white/50"
               >
-                <a href={toHashHref("/events")}>See Our Events</a>
+                <a href={toHashHref("/services")}>See Our Services</a>
               </Button>
             </div>
           </div>

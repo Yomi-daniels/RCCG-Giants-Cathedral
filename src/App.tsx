@@ -11,7 +11,6 @@ import EventsPage from "@/pages/EventsPage";
 import BlogPage from "@/pages/BlogPage";
 import GivePage from "@/pages/GivePage";
 import VisitPage from "@/pages/VisitPage";
-import LocationsPage from "@/pages/LocationsPage";
 import ContactPage from "@/pages/ContactPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -34,8 +33,6 @@ function App() {
         return <ServicesPage />;
       case "/sermons":
         return <SermonsPage />;
-      case "/locations":
-        return <LocationsPage />;
       case "/events":
         return <EventsPage />;
       case "/blog":

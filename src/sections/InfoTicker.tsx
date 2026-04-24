@@ -4,7 +4,7 @@ import { toHashHref } from "@/lib/router";
 const tickerItems = [
   { label: 'NEW HERE? PLAN YOUR VISIT', href: toHashHref("/visit") },
   { label: 'SUNDAY SERVICE • 10:30 AM', href: toHashHref("/services") },
-  { label: 'LONDON • SARNIA • TILLSONBURG • ST. THOMAS', href: toHashHref("/locations") },
+  { label: 'LONDON • SARNIA • TILLSONBURG • ST. THOMAS', href: toHashHref("/visit") },
   { label: 'MIDWEEK BIBLE STUDY • WEDNESDAY 7PM', href: toHashHref("/services") },
   { label: 'ENCOUNTER NIGHT • MONTHLY PROGRAM', href: toHashHref("/services") },
   { label: 'PRAYER MEETING • FRIDAYS', href: toHashHref("/services") },

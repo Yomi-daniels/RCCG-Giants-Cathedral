@@ -531,7 +531,7 @@ export default function AboutPage() {
                   variant="outline"
                   className="border-[#0FA88A] bg-transparent text-[#0FA88A] hover:bg-white hover:text-[#0FA88A]"
                 >
-                  <a href={toHashHref("/events")}>See Our Events</a>
+                  <a href={toHashHref("/services")}>See Our Services</a>
                 </Button>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { Instagram, Facebook } from "lucide-react";
+import { Image } from "@/components/ui/image";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { toHashHref } from "@/lib/router";
 
@@ -62,12 +63,12 @@ export default function Footer() {
                 href={toHashHref("/")}
                 className="inline-flex transition-transform hover:scale-[1.02]"
               >
-                <img
-                  src="/rccg_logo_trimmed.png"
+                <Image
+                  src="/RCCG-GC-2-white_trimmed.png"
                   alt="RCCG Giants Cathedral"
-                  className="h-10 w-auto md:h-11"
-                  width="220"
-                  height="66"
+                  className="h-14 w-auto bg-transparent md:h-16"
+                  width="980"
+                  height="394"
                 />
               </a>
             </div>

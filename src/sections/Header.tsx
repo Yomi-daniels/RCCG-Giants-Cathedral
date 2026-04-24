@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Image } from "@/components/ui/image";
 import { useScrollProgress } from "@/hooks/useScrollAnimation";
 import { toHashHref } from "@/lib/router";
 
@@ -7,7 +8,6 @@ const navLinks = [
   { label: "About us", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Sermons", to: "/sermons" },
-  { label: "Locations", to: "/locations" },
   { label: "Events", to: "/events" },
   { label: "Give", to: "/give" },
   { label: "Blog", to: "/blog" },
@@ -25,6 +25,9 @@ export default function Header({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const scrollProgress = useScrollProgress();
   const isSolidHeader = isScrolled || !transparentOnTop;
+  const logoSrc = isSolidHeader
+    ? "/RCCG-GC-2_black_trimmed.png"
+    : "/RCCG-GC-2-white_trimmed.png";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,16 +79,20 @@ export default function Header({
           style={{ width: `${scrollProgress}%` }}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
+          <div className="flex items-center justify-between h-16 md:h-20 ">
             {/* Logo */}
-            <a href={toHashHref("/")} className="z-10 flex items-center">
-              <img
-                src="/rccg_logo_trimmed.png"
+            <a
+              href={toHashHref("/")}
+              className="z-10 flex items-center bg-transparent"
+            >
+              <Image
+                src={logoSrc}
                 alt="RCCG Giants Cathedral"
-                className="h-9 w-auto sm:h-10 md:h-11 lg:h-12"
-                width="220"
-                height="66"
+                loading="eager"
+                className="h-11 w-auto sm:h-12 md:h-14 bg-transparent"
+                width="980"
+                height="394"
               />
             </a>
 

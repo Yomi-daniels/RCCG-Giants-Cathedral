@@ -28,7 +28,7 @@ const visitSteps = [
     number: "04",
     title: "Free Parking Available",
     description:
-      "Ample free parking at our London location. See our Locations page for specific directions.",
+      "Ample free parking is available at our London location. Contact us if you need specific directions.",
     icon: Car,
   },
 ];
