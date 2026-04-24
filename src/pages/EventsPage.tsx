@@ -149,12 +149,12 @@ function EventCard({ event }: { event: (typeof upcomingEvents)[number] }) {
   return (
     <article
       className={cn(
-        "min-h-[240px] border border-[#eef2ef] border-t-[6px] bg-[#fcfcfb] px-5 py-5",
+        "min-h-[240px] border border-[#eef2ef] border-t-[6px] bg-[#fcfcfb] px-4 py-5 sm:px-5",
         styles.topBorder,
       )}
     >
       <div className="flex items-start justify-between gap-4">
-        <div className="flex items-end gap-2">
+        <div className="flex min-w-0 items-end gap-2">
           <span className="font-display text-[2rem] font-bold leading-none text-[#16342f]">
             {event.day}
           </span>
@@ -165,7 +165,7 @@ function EventCard({ event }: { event: (typeof upcomingEvents)[number] }) {
 
         <span
           className={cn(
-            "rounded-[3px] px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em]",
+            "shrink-0 rounded-[3px] px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.16em]",
             styles.badge,
           )}
         >
@@ -186,7 +186,7 @@ function EventCard({ event }: { event: (typeof upcomingEvents)[number] }) {
         {event.meta}
       </p>
 
-      <p className="mt-4 text-[12px] leading-[1.9] text-[#6c7f7a]">
+      <p className="mt-4 text-[12px] leading-[1.8] text-[#6c7f7a] sm:leading-[1.9]">
         {event.description}
       </p>
     </article>
@@ -206,36 +206,36 @@ export default function EventsPage() {
     "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Encounter+Night+-+Giants+Cathedral&details=Monthly+special+service+at+Giants+Cathedral&location=London%2C+Ontario";
 
   return (
-    <div className="w-full bg-[#f7faf8] text-[#173632]">
-      <div className="w-full bg-white">
-        <section className="grid lg:grid-cols-[57%_43%]">
-          <div className="relative overflow-hidden bg-[#102723] px-6 py-14 sm:px-10 md:px-12 lg:px-16 lg:py-20 xl:px-20">
+    <div className="w-full overflow-hidden bg-[#f7faf8] text-[#173632]">
+      <div className="w-full overflow-hidden bg-white">
+        <section className="w-full min-w-0 bg-[#102723] xl:grid xl:grid-cols-[57%_43%]">
+          <div className="relative min-w-0 overflow-hidden px-5 py-12 sm:px-10 sm:py-14 md:px-12 lg:px-16 lg:py-20 xl:px-20">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(86,176,156,0.08),transparent_24%),radial-gradient(circle_at_78%_72%,rgba(214,160,72,0.06),transparent_18%)]" />
 
-            <div className="relative max-w-[540px]">
+            <div className="relative w-full max-w-[540px]">
               <p className="font-condensed text-[14px] font-bold uppercase tracking-[2%] leading-[24px] text-[#C8E8E2]">
                 What&apos;s Happening
               </p>
 
-              <h1 className="mt-2 font-display text-[96px] font-bold leading-[104px] tracking-[0] text-[#f7f4ef] max-sm:text-[4.9rem] max-sm:leading-[64px]">
+              <h1 className="mt-2 font-display text-[3.45rem] font-bold leading-[0.94] tracking-[0] text-[#f7f4ef] min-[380px]:text-[4rem] sm:text-[5rem] sm:leading-[0.95] lg:text-[96px] lg:leading-[104px]">
                 Event &amp;
                 <br />
                 Calendar
               </h1>
 
-              <p className="mt-8 max-w-[470px] text-[18px] leading-[30px] text-[#61716b]">
+              <p className="mt-6 max-w-[470px] text-[15px] leading-7 text-[#9baaa5] sm:mt-8 sm:text-[18px] sm:leading-[30px] lg:text-[#61716b]">
                 From weekly gatherings to special programs - there&apos;s always
                 something happening at Giants Cathedral. Find an event and join
                 the family.
               </p>
 
-              <div className="w-[649px] max-sm:w-[400px] mt-16 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:gap-6 ">
+              <div className="mt-10 grid w-full max-w-[649px] grid-cols-2 gap-x-5 gap-y-6 sm:mt-16 sm:grid-cols-4 sm:gap-6">
                 {heroStats.map((stat) => (
                   <div key={stat.label}>
-                    <div className="font-display text-[48px] font-bold leading-none text-[#D4880A]">
+                    <div className="font-display text-[36px] font-bold leading-none text-[#D4880A] sm:text-[48px]">
                       {stat.value}
                     </div>
-                    <p className="mt-2 text-[9px] font-semibold uppercase tracking-[2%] leading-[24px] text-[#606A68]">
+                    <p className="mt-2 text-[9px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#95a29f] sm:leading-6 lg:text-[#606A68]">
                       {stat.label}
                     </p>
                   </div>
@@ -244,20 +244,20 @@ export default function EventsPage() {
             </div>
           </div>
 
-          <div className="relative min-h-[340px] lg:min-h-[560px]">
+          <div className="relative min-h-[260px] w-full min-w-0 sm:min-h-[340px] xl:min-h-[560px]">
             <img
               src="/sermon-featured.jpg"
               alt="Members enjoying fellowship at Giants Cathedral"
-              className="h-full w-full object-cover object-[72%_center]"
+              className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
             />
-            <div className="absolute inset-y-0 left-[-4%] w-[44%] bg-[linear-gradient(90deg,#102723_0%,rgba(16,39,35,0.94)_22%,rgba(16,39,35,0.62)_52%,rgba(16,39,35,0.18)_82%,rgba(16,39,35,0)_100%)]" />
+            <div className="absolute inset-y-0 left-[-4%] hidden w-[44%] bg-[linear-gradient(90deg,#102723_0%,rgba(16,39,35,0.94)_22%,rgba(16,39,35,0.62)_52%,rgba(16,39,35,0.18)_82%,rgba(16,39,35,0)_100%)] xl:block" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,39,35,0.08)_0%,rgba(16,39,35,0.03)_38%,rgba(16,39,35,0.14)_100%)]" />
           </div>
         </section>
 
-        <section className="border-b border-[#edf2ef] bg-[#F0FAF7]">
-          <div className="mx-auto grid w-full max-w-[1180px] gap-12 px-6 py-14 md:px-8 lg:grid-cols-[480px_minmax(0,1fr)] lg:items-center lg:gap-14 lg:px-10 lg:py-16">
-            <div className="relative mx-auto w-[480px] max-w-full overflow-hidden rounded-[14px] shadow-[0_18px_40px_rgba(14,36,31,0.08)] lg:mx-0">
+        <section className="w-full border-b border-[#edf2ef] bg-[#F0FAF7]">
+          <div className="mx-auto grid w-full min-w-0 max-w-[1180px] gap-8 px-4 py-10 sm:px-6 sm:py-14 md:px-8 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:px-10 lg:py-16">
+            <div className="relative mx-auto w-full max-w-[480px] overflow-hidden rounded-[14px] shadow-[0_18px_40px_rgba(14,36,31,0.08)] lg:mx-0">
               <span className="absolute left-4 top-4 z-10 rounded-sm bg-[#d6a048] px-3 py-1 font-condensed text-[9px] font-semibold uppercase tracking-[0.16em] text-[#173632]">
                 Feature Event
               </span>
@@ -265,7 +265,7 @@ export default function EventsPage() {
               <img
                 src="/about-worship.jpg"
                 alt="Congregation worshipping during Encounter Night"
-                className="h-[470px] w-[480px] max-w-full object-cover object-[46%_36%]"
+                className="aspect-[4/3] h-auto w-full object-cover object-[46%_36%] sm:aspect-auto sm:h-[470px]"
               />
               <div className="absolute bottom-4 left-4 flex items-end gap-1 rounded-md bg-[#173632] px-3 py-2 text-white shadow-lg">
                 <span className="font-display text-[26px] font-bold leading-none">
@@ -277,14 +277,14 @@ export default function EventsPage() {
               </div>
             </div>
 
-            <div className="max-w-[720px]">
+            <div className="min-w-0 max-w-[720px]">
               <div className="bg-[#FEF8EC]  w-[140px] flex items-center justify-center rounded-[4px]">
                 <p className="font-condensed text-[14px] font-medium uppercase tracking-[2%] leading-[24px] text-[#7A4A10] p-l-[4px] p-r-[4px] p-t-[8px] p-b-[8px]">
                   Monthly Special
                 </p>
               </div>
 
-              <h2 className="mt-4 font-display text-[2.55rem] font-bold leading-[0.95] tracking-[-0.045em] text-[#16342f] sm:text-[3rem] lg:text-[3.35rem]">
+              <h2 className="mt-4 font-display text-4xl font-bold leading-[1.02] tracking-normal text-[#16342f] sm:text-[3rem] sm:leading-[0.95] lg:text-[3.35rem]">
                 Encounter <span className="text-[#55b4a1]">Night</span>
               </h2>
 
@@ -312,9 +312,9 @@ export default function EventsPage() {
                 ].map((detail) => (
                   <div
                     key={detail.text}
-                    className="flex items-center gap-3  px-4 py-3"
+                    className="flex items-start gap-3 px-0 py-2 sm:items-center sm:px-4 sm:py-3"
                   >
-                    <div className="flex h-[32px] w-[32px] items-center justify-center rounded-[8px] bg-[#C8E8E2] text-[#0D1F1C]">
+                    <div className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[8px] bg-[#C8E8E2] text-[#0D1F1C]">
                       <detail.icon className="h-4 w-4" />
                     </div>
                     <p className="text-[12px] font-medium leading-5 text-[#617570] sm:text-[13px]">
@@ -324,10 +324,10 @@ export default function EventsPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
                   asChild
-                  className="rounded-md bg-[#4fb29d] text-[16px] leading-[22px] tracking-[-2%] h-[48px] font-medium text-white hover:bg-[#3f9f8c] px-[16px] py-[8px]"
+                  className="h-[48px] w-full rounded-md bg-[#4fb29d] px-[16px] py-[8px] text-[16px] font-medium leading-[22px] text-white hover:bg-[#3f9f8c] sm:w-auto"
                 >
                   <a href={toHashHref("/visit")} className=" ">
                     Plan Your Visit
@@ -337,7 +337,7 @@ export default function EventsPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-[48px] rounded-md border-[#0FA88A] bg-transparent font-medium text-[#0FA88A] hover:bg-[#f6faf8] px-[16px] py-[8px]  text-[16px] leading-[22px] tracking-[-2%]"
+                  className="h-[48px] w-full rounded-md border-[#0FA88A] bg-transparent px-[16px] py-[8px] text-[16px] font-medium leading-[22px] text-[#0FA88A] hover:bg-[#f6faf8] sm:w-auto"
                 >
                   <a
                     href={encounterCalendarUrl}
@@ -352,10 +352,10 @@ export default function EventsPage() {
           </div>
         </section>
 
-        <section id="upcoming-events">
-          <div className="mx-auto w-full max-w-[1180px] px-6 pt-5 md:px-8 lg:px-10">
-            <div className="overflow-x-auto border-b border-[#ebf1ee]">
-              <div className="flex min-w-max gap-7 pb-4">
+        <section id="upcoming-events" className="w-full">
+          <div className="mx-auto w-full min-w-0 max-w-[1180px] px-4 pt-5 sm:px-6 md:px-8 lg:px-10">
+            <div className="border-b border-[#ebf1ee]">
+              <div className="flex flex-wrap gap-x-5 gap-y-3 pb-4 sm:gap-x-7">
                 {eventFilters.map((filter) => {
                   const isActive = activeFilter === filter.value;
 
@@ -385,12 +385,12 @@ export default function EventsPage() {
             </div>
 
             <div className="pt-12">
-              <h2 className="font-display text-[2.55rem] font-bold leading-[0.95] tracking-[-0.045em] text-[#16342f] sm:text-[3rem]">
+              <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-normal text-[#16342f] sm:text-[3rem] sm:leading-[0.95]">
                 Upcoming <span className="text-[#55b4a1]">Events</span>
               </h2>
 
               {filteredEvents.length > 0 ? (
-                <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3 ">
+                <div className="mt-10 grid min-w-0 gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {filteredEvents.map((event) => (
                     <EventCard
                       key={`${event.day}-${event.title}`}
@@ -408,25 +408,25 @@ export default function EventsPage() {
           </div>
         </section>
 
-        <section className="mt-16 bg-[#102b26]">
-          <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:px-8 lg:px-10 lg:py-20">
-            <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+        <section className="mt-12 w-full bg-[#102b26] sm:mt-16">
+          <div className="mx-auto w-full min-w-0 max-w-[1180px] px-4 py-12 sm:px-6 sm:py-16 md:px-8 lg:px-10 lg:py-20">
+            <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start">
               <div>
                 <p className="font-condensed text-[14px] font-bold uppercase tracking-[2%] leading-[24px] text-[#4fb29d]">
                   Gather With Us
                 </p>
-                <h2 className="mt-4 font-display text-[2.55rem] font-bold leading-[0.95] tracking-[-0.045em] text-white sm:text-[3rem]">
+                <h2 className="mt-4 font-display text-4xl font-bold leading-[1.02] tracking-normal text-white sm:text-[3rem] sm:leading-[0.95]">
                   Our <span className="text-[#0FA88A]">Weekly</span> Services
                 </h2>
               </div>
 
-              <p className="max-w-[560px] justify-self-end text-[16px] leading-[1.9] text-white/40">
+              <p className="max-w-[560px] text-[15px] leading-[1.8] text-white/50 lg:justify-self-end lg:text-[16px] lg:leading-[1.9] lg:text-white/40">
                 Every gathering is an encounter with God. Come as you are and
                 leave transformed.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-12 grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-4">
               {weeklyServices.map((service) => (
                 <article
                   key={service.number}
@@ -480,13 +480,13 @@ export default function EventsPage() {
           </div>
         </section>
 
-        <section className="bg-[#C8E8E2] h-[388px] flex items-center justify-center">
-          <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8 px-6 py-14 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-16">
+        <section className="flex w-full items-center justify-center bg-[#C8E8E2]">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1180px] flex-col gap-8 px-4 py-12 sm:px-6 sm:py-14 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-16">
             <div className="max-w-[440px]">
               <p className="font-condensed text-[10px] font-bold uppercase tracking-[0.16em] text-[#4fb29d]">
                 Stay In The Loop
               </p>
-              <h2 className="mt-4 font-display text-[48px] font-bold leading-[56px] tracking-[-4%] text-[#16342f] max-sm:text-[2.8rem]">
+              <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-[#16342f] sm:text-[48px] sm:leading-[56px]">
                 Never Miss An Event
               </h2>
               <p className="mt-4 text-[13px] leading-[1.85] text-[#697d78]">
@@ -506,11 +506,11 @@ export default function EventsPage() {
                 id="event-newsletter"
                 type="email"
                 placeholder="Your email address"
-                className="rounded-md h-[48px] border-[#d0dfda] bg-[#C0D4D0]  text-[16px] text-[#606A68] placeholder:text-[#98a8a3] px-[8px] py-[16px]"
+                className="h-[48px] rounded-md border-[#d0dfda] bg-[#C0D4D0] px-[8px] py-[16px] text-[16px] text-[#606A68] placeholder:text-[#98a8a3]"
               />
               <Button
                 type="submit"
-                className="h-[48px] px-[8px] py-[16px] rounded-md bg-[#4fb29d] p text-[14px] font-medium text-white hover:bg-[#3f9f8c]"
+                className="h-[48px] rounded-md bg-[#4fb29d] px-[8px] py-[16px] text-[14px] font-medium text-white hover:bg-[#3f9f8c] sm:w-auto"
               >
                 Subscribe
                 <ArrowRight className="h-4 w-4" />
